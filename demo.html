@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+  <title>摩托车交通事故应急处理指南</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: #f5f5f5;
+      color: #333;
+      line-height: 1.5;
+    }
+    .page {
+      min-height: 100vh;
+      padding: 20px;
+      box-sizing: border-box;
+      background: white;
+      display: none;
+    }
+    .page.active { display: block; }
+    
+    .cover {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      height: 100vh;
+    }
+    .main-title {
+      font-size: 2.4em;
+      font-weight: bold;
+      margin: 0.2em 0;
+    }
+    .sub-title {
+      font-size: 1.3em;
+      opacity: 0.9;
+      margin: 0.6em 0 2em;
+    }
+    .btn-start {
+      background: #ff4d4f;
+      color: white;
+      border: none;
+      padding: 16px 60px;
+      font-size: 1.2em;
+      border-radius: 50px;
+      box-shadow: 0 6px 20px rgba(255,77,79,0.4);
+      transition: all 0.3s;
+    }
+    .btn-start:active {
+      transform: scale(0.96);
+      box-shadow: 0 4px 12px rgba(255,77,79,0.3);
+    }
+    .bottom-tip {
+      position: absolute;
+      bottom: 20px;
+      font-size: 0.8em;
+      opacity: 0.7;
+    }
+
+    h1.page-title {
+      font-size: 1.8em;
+      text-align: center;
+      margin: 0.8em 0 1.2em;
+      color: #d32f2f;
+    }
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+      border-left: 5px solid #999;
+      position: relative;
+      overflow: hidden;
+    }
+    .card.property  { border-left-color: #2196f3; }
+    .card.injury    { border-left-color: #f57c00; }
+    .card.death     { border-left-color: #d32f2f; }
+    .card-title {
+      font-size: 1.3em;
+      font-weight: bold;
+      margin: 0 0 0.4em;
+    }
+    .card-desc {
+      color: #555;
+      margin: 0 0 0.8em;
+    }
+    .card-tip {
+      font-size: 0.85em;
+      color: #d32f2f;
+      font-weight: 500;
+    }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .step-card {
+      background: white;
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+      border-left: 6px solid #1976d2;
+    }
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .step-number {
+      width: 38px;
+      height: 38px;
+      background: #1976d2;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.1em;
+      flex-shrink: 0;
+    }
+    .step-title {
+      font-size: 1.25em;
+      font-weight: 600;
+    }
+    .photo-guide {
+      margin-top: 12px;
+      background: #f8f9fa;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.94em;
+    }
+    .photo-list {
+      padding-left: 1.3em;
+      margin: 0.6em 0;
+    }
+
+    .bottom-fixed-tip {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(0,0,0,0.75);
+      color: white;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.85em;
+      z-index: 100;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 封面页 -->
+<div id="cover" class="page cover active">
+  <div>
+    <h1 class="main-title">摩托车交通事故应急处理指南</h1>
+    <p class="sub-title">安全处置 · 高效理赔 · 权益保障</p>
+    <button class="btn-start" onclick="gotoPage('type-select')">开始学习</button>
+  </div>
+  <div class="bottom-tip">本指南仅供参考，具体以交警部门处理为准</div>
+</div>
+
+<!-- 事故类型选择页 -->
+<div id="type-select" class="page">
+  <h1 class="page-title">请选择您遇到的事故类型</h1>
+  
+  <div class="cards">
+    <div class="card property" onclick="gotoPage('steps')">
+      <div class="card-title">财产损失事故</div>
+      <div class="card-desc">仅造成车辆、物品等财产损失，无人身伤害</div>
+      <div class="card-tip">可适用快速处理程序</div>
+    </div>
+
+    <div class="card injury" onclick="alert('伤人事故处理以急救和保护生命为第一优先！\n请立即拨打120，并进入后续报警流程')">
+      <div class="card-title">伤人事故</div>
+      <div class="card-desc">造成人员受伤但无生命危险</div>
+      <div class="card-tip">急救优先，立即拨打120</div>
+    </div>
+
+    <div class="card death" onclick="alert('死亡事故处理极其严肃！\n请保护现场、立即报警，切勿移动尸体和车辆！')">
+      <div class="card-title">死亡事故</div>
+      <div class="card-desc">造成人员死亡</div>
+      <div class="card-tip">保护现场，立即报警，勿移动</div>
+    </div>
+  </div>
+  
+  <div style="margin-top:2em; text-align:center; color:#666; font-size:0.9em;">
+    不同事故类型处理流程不同，请准确选择
+  </div>
+</div>
+
+<!-- 核心流程页（通用6步） -->
+<div id="steps" class="page">
+  <h1 class="page-title">通用处理流程（6步）</h1>
+  
+  <div class="steps">
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">1</div>
+        <div class="step-title">立即停车，保护现场</div>
+      </div>
+      <ul>
+        <li>立即开启危险报警闪光灯（双闪）</li>
+        <li>在来车方向50-150米处设置警告标志</li>
+        <li>夜间或恶劣天气应增大警示距离</li>
+        <li>切记：人员撤至安全区域</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">2</div>
+        <div class="step-title">检查人员伤亡情况</div>
+      </div>
+      <ul>
+        <li>首先检查自己是否受伤</li>
+        <li>迅速检查对方及乘客情况</li>
+        <li>如有人员伤亡，立即进入急救流程</li>
+        <li>如无伤亡，进入下一步</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">3</div>
+        <div class="step-title">现场证据固定（拍照取证）</div>
+      </div>
+      <div class="photo-guide">
+        <strong>必备5张照片：</strong>
+        <ul class="photo-list">
+          <li>事故全景照（前后方45度角）</li>
+          <li>碰撞部位特写照</li>
+          <li>双方车辆车牌清晰照</li>
+          <li>道路标志标线环境照</li>
+          <li>刹车痕迹参照物照</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">4</div>
+        <div class="step-title">报警与报案</div>
+      </div>
+      <p><strong>交通事故报警：</strong>122</p>
+      <ul>
+        <li>准确说明位置：路名+方向+参照物</li>
+        <li>简要描述事故情况</li>
+        <li>告知人员伤亡及车辆损坏情况</li>
+      </ul>
+      <p style="margin-top:1em"><strong>保险报案：</strong>拨打您保单上的客服电话</p>
+      <ul>
+        <li>48小时内报案有效</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">5</div>
+        <div class="step-title">配合交警调查</div>
+      </div>
+      <ul>
+        <li>如实陈述事故经过</li>
+        <li>提交驾驶证、行驶证、保险凭证</li>
+        <li>配合现场勘查、测量</li>
+        <li>10日内领取《事故责任认定书》</li>
+      </ul>
+    </div>
+
+    <div class="step-card">
+      <div class="step-header">
+        <div class="step-number">6</div>
+        <div class="step-title">赔偿协商与保险理赔</div>
+      </div>
+      <p><strong>财产损失事故</strong> 可自行协商：</p>
+      <ol style="padding-left:1.4em;margin:0.4em 0 1em;">
+        <li>拍摄现场照片、车辆证件</li>
+        <li>填写《机动车交通事故快速处理协议书》</li>
+        <li>24小时内共同到快速处理中心办理</li>
+      </ol>
+      
+      <p><strong>伤人/死亡事故</strong> 等待责任认定：</p>
+      <ol style="padding-left:1.4em;margin:0.4em 0;">
+        <li>凭《事故责任认定书》协商赔偿</li>
+        <li>协商不成可申请交警调解</li>
+        <li>调解不成可向人民法院起诉</li>
+      </ol>
+    </div>
+  </div>
+
+  <div style="height:80px;"></div>
+</div>
+
+<div class="bottom-fixed-tip" id="bottomTip" style="display:none;">
+  本指南仅供参考，具体以交警部门处理为准
+</div>
+
+<script>
+function gotoPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(pageId).classList.add('active');
+  
+  // 显示/隐藏底部提示条
+  document.getElementById('bottomTip').style.display = 
+    (pageId === 'cover') ? 'none' : 'block';
+}
+
+// 页面加载时默认显示封面
+gotoPage('cover');
+</script>
+</body>
+</html>
